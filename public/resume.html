@@ -1,326 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samuel Soita - Full Stack Software Engineer Resume</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
-        rel="stylesheet">
+    <title>Samuel Soita – Full Stack Software Engineer – CV</title>
+    <meta name="description" content="CV of Samuel Soita, Full Stack Software Engineer (React, TypeScript, Node.js, PostgreSQL), Nairobi, Kenya.">
+    <meta name="theme-color" content="#0a0a0c">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                var light = t ? t === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+                if (light) document.documentElement.classList.add('light');
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #050505;
-            --accent-cyan: #00f3ff;
-            --accent-purple: #9d00ff;
-            --text-main: #e0e0e0;
-            --text-muted: #888888;
-            --border: rgba(255, 255, 255, 0.1);
+            color-scheme: dark;
+            --page: #05050a;
+            --sheet: #0b0b14;
+            --ink: #f1f5f9;
+            --body: #cbd5e1;
+            --muted: #8b97ab;
+            --faint: #64748b;
+            --line: rgba(255, 255, 255, 0.09);
+            --accent: #00f3ff;
+            --accent-ink: #67e8f9;
+            --violet: #a78bfa;
+            --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        html.light {
+            color-scheme: light;
+            --page: #eef0f7;
+            --sheet: #ffffff;
+            --ink: #0b1020;
+            --body: #334155;
+            --muted: #55627a;
+            --faint: #7a869a;
+            --line: rgba(15, 23, 42, 0.1);
+            --accent: #0e7490;
+            --accent-ink: #0e7490;
+            --violet: #7c3aed;
+            --shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.35);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            padding: 40px 20px;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(1200px 600px at 85% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, rgba(6, 182, 212, 0.12), transparent 60%),
+                var(--page);
+            color: var(--body);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            padding: 88px 16px 56px;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 60px;
-            position: relative;
-            overflow: hidden;
+        html.light body {
+            background:
+                radial-gradient(1200px 600px at 85% -10%, rgba(167, 139, 250, 0.22), transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, rgba(103, 232, 249, 0.2), transparent 60%),
+                var(--page);
         }
 
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+        a { color: inherit; text-decoration: none; }
+        a:hover { color: var(--accent-ink); }
+
+        /* ---------- toolbar ---------- */
+        .toolbar {
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+            width: min(820px, calc(100% - 32px));
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 8px 8px 8px 16px; border-radius: 999px;
+            background: color-mix(in oklab, var(--sheet) 70%, transparent);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            z-index: 10;
+        }
+        .toolbar .back { font-size: 14px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+        .toolbar .back:hover { color: var(--ink); }
+        .toolbar .actions { display: flex; gap: 8px; }
+        .btn {
+            font: 600 14px/1 'Inter', sans-serif; cursor: pointer;
+            border-radius: 999px; padding: 10px 16px; border: 1px solid var(--line);
+            background: transparent; color: var(--ink); display: inline-flex; align-items: center; gap: 8px;
+            transition: border-color .2s, background-color .2s, color .2s;
+        }
+        .btn:hover { border-color: color-mix(in oklab, var(--ink) 30%, transparent); }
+        .btn.primary { background: var(--ink); color: var(--sheet); border-color: transparent; }
+        .btn.primary:hover { background: var(--accent); color: #fff; }
+        html:not(.light) .btn.primary:hover { color: #000; }
+        .btn.icon { width: 38px; height: 38px; padding: 0; justify-content: center; }
+        .btn svg { width: 16px; height: 16px; }
+
+        /* ---------- the sheet ---------- */
+        .sheet {
+            max-width: 820px; margin: 0 auto;
+            background: var(--sheet); border: 1px solid var(--line); border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 56px 60px; position: relative; overflow: hidden;
+        }
+        .sheet::before {
+            content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--violet));
         }
 
-        header {
-            margin-bottom: 40px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 30px;
-        }
+        header.cv-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+        h1 { font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+        .role { margin-top: 8px; font-size: 17px; font-weight: 600; color: var(--accent-ink); }
+        .contact { list-style: none; text-align: right; font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
+        .contact a { color: var(--body); }
 
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-            background: linear-gradient(90deg, #fff, var(--text-muted));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .tagline {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-cyan);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 16px;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .contact-info span {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        section {
-            margin-bottom: 40px;
-        }
-
+        section { margin-top: 28px; }
         h2 {
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--accent-purple);
-            margin-bottom: 20px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 15px;
+            display: flex; align-items: center; gap: 12px;
+            font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink);
+            margin-bottom: 14px;
+        }
+        h2 .n { font-family: 'JetBrains Mono', monospace; font-weight: 500; color: var(--accent-ink); letter-spacing: 0; }
+        h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+        .summary { font-size: 14.5px; color: var(--body); }
+        .summary strong { color: var(--ink); font-weight: 600; }
+
+        .item { break-inside: avoid; page-break-inside: avoid; }
+        .item + .item { margin-top: 18px; }
+        .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+        .item-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+        .item-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+        .item-org { font-size: 13.5px; color: var(--accent-ink); font-weight: 500; margin-top: 1px; }
+        .item-org .sep { color: var(--faint); }
+        .badge {
+            display: inline-block; margin-left: 8px; vertical-align: 2px;
+            font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+            padding: 2px 7px; border-radius: 999px; color: #059669; border: 1px solid rgba(5, 150, 105, .35); background: rgba(5, 150, 105, .08);
+        }
+        html:not(.light) .badge { color: #6ee7b7; border-color: rgba(110, 231, 183, .3); background: rgba(110, 231, 183, .08); }
+
+        ul.bullets { list-style: none; margin-top: 7px; display: grid; gap: 4px; }
+        ul.bullets li { position: relative; padding-left: 16px; font-size: 13.5px; }
+        ul.bullets li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+        .stack { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+        .stack b { color: var(--body); font-weight: 600; }
+
+        .skills { display: grid; grid-template-columns: 170px 1fr; gap: 9px 20px; font-size: 13.5px; }
+        .skills dt { font-weight: 600; color: var(--ink); }
+        .skills dd { color: var(--body); }
+
+        .sims { list-style: none; display: grid; gap: 6px; }
+        .sims li { display: grid; grid-template-columns: 1fr auto; gap: 16px; font-size: 13.5px; break-inside: avoid; }
+        .sims .what { color: var(--body); }
+        .sims .what b { color: var(--ink); font-weight: 600; }
+        .sims .when { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+        .certs { list-style: none; display: grid; gap: 5px; font-size: 13.5px; }
+        .certs li { display: flex; justify-content: space-between; gap: 16px; }
+        .certs .who { color: var(--muted); }
+
+        .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+        .cols section { margin-top: 0; }
+
+        footer.cv-foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); display: flex; justify-content: space-between; gap: 16px; }
+
+        html.theme-anim, html.theme-anim * { transition: background-color .3s, color .3s, border-color .3s !important; }
+
+        /* ---------- small screens ---------- */
+        @media (max-width: 720px) {
+            body { padding: 80px 10px 32px; }
+            .sheet { padding: 32px 22px; border-radius: 18px; }
+            header.cv-head { flex-direction: column; align-items: flex-start; }
+            .contact { text-align: left; }
+            h1 { font-size: 32px; }
+            .item-head { flex-direction: column; gap: 2px; }
+            .skills { grid-template-columns: 1fr; gap: 2px; }
+            .skills dd { margin-bottom: 8px; }
+            .sims li { grid-template-columns: 1fr; gap: 0; }
+            .cols { grid-template-columns: 1fr; gap: 0; }
+            .cols section { margin-top: 28px; }
+            .toolbar .back span { display: none; }
+            .btn.primary span { display: none; }
         }
 
-        h2::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .summary {
-            font-size: 1.05rem;
-            color: var(--text-main);
-        }
-
-        .experience-item,
-        .education-item,
-        .project-item {
-            margin-bottom: 30px;
-        }
-
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 8px;
-        }
-
-        .item-title {
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: #fff;
-        }
-
-        .item-org {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .item-date {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: #ccc;
-        }
-
-        li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-cyan);
-            font-size: 0.9rem;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-cols: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .skill-category strong {
-            display: block;
-            color: #fff;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .skill-list {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
+        /* ---------- print: always a clean white A4 page, two pages ---------- */
+        @page { size: A4; margin: 11mm 12mm; }
         @media print {
-            body {
-                background: white;
-                color: black;
-                padding: 0;
+            :root, html.light {
+                --sheet: #fff; --ink: #0b1020; --body: #1f2937; --muted: #4b5563; --faint: #6b7280;
+                --line: #d9dee7; --accent: #0e7490; --accent-ink: #0e7490; --violet: #6d28d9;
             }
-
-            .container {
-                border: none;
-                padding: 0;
-                max-width: 100%;
-                background: none;
-            }
-
-            h1,
-            h2,
-            .item-title,
-            .tagline {
-                -webkit-text-fill-color: initial;
-                background: none;
-                color: black;
-            }
-
-            .item-org,
-            .tagline {
-                color: #555;
-            }
-
-            li::before {
-                color: #000;
-            }
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 20px 10px;
-            }
-
-            .container {
-                padding: 30px 20px;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .contact-info {
-                gap: 10px;
-                font-size: 0.8rem;
-            }
-
-            .item-header {
-                flex-direction: column;
-                gap: 2px;
-            }
-
-            .skills-grid {
-                grid-template-cols: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.75rem;
-            }
-
-            .tagline {
-                font-size: 0.75rem;
-            }
-
-            .contact-info span {
-                width: 100%;
-            }
-
-            .container {
-                padding: 20px 15px;
-            }
-        }
-
-        .print-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-            border: none;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s;
-            z-index: 100;
-        }
-
-        .print-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        @media print {
-            .print-btn {
-                display: none;
-            }
+            :root, html, html.light { color-scheme: light !important; background: #fff !important; }
+            body { background: #fff !important; padding: 0; line-height: 1.38; }
+            .toolbar { display: none; }
+            .sheet { max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; background: #fff; }
+            .sheet::before { display: none; }
+            header.cv-head { padding-bottom: 10px; }
+            h1 { font-size: 26px; }
+            .role { font-size: 13px; margin-top: 3px; }
+            .contact { font-size: 10px; gap: 1px; }
+            section, .cols { margin-top: 12px; }
+            h2 { font-size: 10px; margin-bottom: 7px; break-after: avoid; page-break-after: avoid; }
+            .item + .item { margin-top: 8px; }
+            .item-title { font-size: 12px; }
+            .item-org { font-size: 10.5px; }
+            .item-date, .sims .when { font-size: 9.5px; }
+            ul.bullets { margin-top: 3px; gap: 1px; }
+            ul.bullets li, .summary, .skills, .sims li, .certs { font-size: 10.3px; }
+            ul.bullets li::before { width: 4px; height: 4px; }
+            .stack { font-size: 9.8px; margin-top: 2px; }
+            .skills { gap: 3px 14px; grid-template-columns: 130px 1fr; }
+            .sims { gap: 2px; }
+            .cols { gap: 20px; }
+            footer.cv-foot { margin-top: 14px; padding-top: 8px; font-size: 9.5px; }
+            .badge, html:not(.light) .badge { color: #047857; border-color: #a7f3d0; background: none; font-size: 8px; padding: 1px 5px; }
+            a { color: inherit !important; }
         }
     </style>
 </head>
-
 <body>
-    <button class="print-btn" onclick="window.print()">Print to PDF</button>
+    <nav class="toolbar" aria-label="CV actions">
+        <a class="back" href="/">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span>Back to portfolio</span>
+        </a>
+        <div class="actions">
+            <button class="btn icon" id="themeBtn" type="button" aria-label="Switch theme">
+                <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <button class="btn primary" type="button" onclick="window.print()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span>Download PDF</span>
+            </button>
+        </div>
+    </nav>
 
-    <div class="container">
-        <header>
-            <div class="tagline">Full Stack Software Engineer · Frontend & Backend Applications · Junior–Mid Level</div>
-            <h1>SAMUEL SOITA</h1>
-            <div class="contact-info">
-                <span>Nairobi, Kenya</span>
-                <span>+254 768640343</span>
-                <span>samuelsoita79@gmail.com</span>
-                <span>LinkedIn</span>
-                <span>GitHub</span>
+    <main class="sheet">
+        <header class="cv-head">
+            <div>
+                <h1>Samuel Soita</h1>
+                <p class="role">Full Stack Software Engineer</p>
             </div>
+            <ul class="contact">
+                <li>Nairobi, Kenya · Open to remote</li>
+                <li><a href="tel:+254768640343">+254 768 640 343</a></li>
+                <li><a href="mailto:samuelsoita79@gmail.com">samuelsoita79@gmail.com</a></li>
+                <li><a href="https://linkedin.com/in/samuel-soita" target="_blank" rel="noopener noreferrer">linkedin.com/in/samuel-soita</a></li>
+                <li><a href="https://github.com/Samuel-soita" target="_blank" rel="noopener noreferrer">github.com/Samuel-soita</a></li>
+            </ul>
         </header>
 
         <section>
-            <h2>Professional Summary</h2>
+            <h2><span class="n">01</span> Professional Summary</h2>
             <p class="summary">
-                Full Stack Software Engineer with hands-on experience building and deploying frontend and backend web
-                applications. Proficient in React, TypeScript, Node.js, Express, PostgreSQL, and MongoDB — with
+                <strong>Full Stack Software Engineer</strong> with hands-on experience building and deploying frontend and backend web
+                applications. Proficient in React, TypeScript, Node.js, Express, PostgreSQL, and MongoDB, with
                 production experience shipping REST APIs, responsive UIs, authentication systems, and database-driven
                 features. Seeking junior to mid-level software engineer roles where I can contribute across the full
                 stack, from UI components and state management to API design and data modeling. Additional background
@@ -329,38 +271,38 @@
         </section>
 
         <section>
-            <h2>Professional Experience</h2>
+            <h2><span class="n">02</span> Professional Experience</h2>
 
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineer &amp; Developer</span>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Software Engineer &amp; Developer<span class="badge">Current</span></span>
                     <span class="item-date">Nov 2026 – Present</span>
                 </div>
-                <div class="item-org">M wang Group – Nairobi County, Kenya (On-site, Full Time)</div>
-                <ul>
+                <div class="item-org">M wang Group <span class="sep">·</span> Nairobi County, Kenya <span class="sep">·</span> On-site, Full-time</div>
+                <ul class="bullets">
                     <li>Design, build, and maintain software systems supporting M wang Group's business operations.</li>
                     <li>Apply software design and engineering practices to deliver reliable, maintainable features.</li>
                 </ul>
             </div>
 
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Brand Ambassador</span>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Brand Ambassador<span class="badge">Current</span></span>
                     <span class="item-date">Nov 2026 – Present</span>
                 </div>
-                <div class="item-org">Cyber (Part Time)</div>
-                <ul>
+                <div class="item-org">Cyber <span class="sep">·</span> Part-time</div>
+                <ul class="bullets">
                     <li>Represent and promote the Cyber app, growing awareness and engagement within the community.</li>
                 </ul>
             </div>
 
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineer (Full Stack)</span>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Software Engineer (Full Stack)<span class="badge">Current</span></span>
                     <span class="item-date">Nov 2025 – Present</span>
                 </div>
-                <div class="item-org">RemoteXcelsz – United Kingdom (Remote)</div>
-                <ul>
+                <div class="item-org">RemoteXcelsz <span class="sep">·</span> United Kingdom <span class="sep">·</span> Remote</div>
+                <ul class="bullets">
                     <li>Build and maintain backend services using Node.js and Express for production web applications.</li>
                     <li>Develop and optimize RESTful APIs enabling efficient frontend integration and system reliability.</li>
                     <li>Collaborate across frontend and backend teams in Agile sprints to deliver end-to-end features.</li>
@@ -368,143 +310,13 @@
                 </ul>
             </div>
 
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Venture Capital Job Simulation (H2 Ventures · Forage)</span>
-                    <span class="item-date">Sep 2026</span>
-                </div>
-                <div class="item-org">H2 Ventures · Remote</div>
-                <ul>
-                    <li>Completed H2 Ventures' Venture Capital job simulation focused on evaluating startups and investment opportunities.</li>
-                    <li>Applied comparable analysis, opportunity assessment, and success factors analysis to assess early-stage companies.</li>
-                    <li>Practiced startup financial modeling and venture capital financial modelling to support investment decisions.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Front-End Software Engineering Job Simulation (Skyscanner · Forage)</span>
-                    <span class="item-date">Sep 2026</span>
-                </div>
-                <div class="item-org">Skyscanner · Remote</div>
-                <ul>
-                    <li>Built a web application using React as a front-end engineer at Skyscanner.</li>
-                    <li>Developed a travel date picker page using Skyscanner's open-source Backpack React library.</li>
-                    <li>Customised the application and ran automated tests to ensure it rendered properly.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Development Job Simulation (Datacom · Forage)</span>
-                    <span class="item-date">Sep 2026</span>
-                </div>
-                <div class="item-org">Datacom · Remote</div>
-                <ul>
-                    <li>Reviewed a web application and planned for future improvements.</li>
-                    <li>Identified the root cause of bugs and implemented a fix to improve the application.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineering Job Simulation (Skyscanner · Forage)</span>
-                    <span class="item-date">Sep 2026</span>
-                </div>
-                <div class="item-org">Skyscanner · Remote</div>
-                <ul>
-                    <li>Created a Dropwizard microservice to assist users in finding car rentals and hotels.</li>
-                    <li>Developed an Android application to display a user's flight itinerary using Backpack.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Technology Software Development Job Simulation (Citi · Forage)</span>
-                    <span class="item-date">Sep 2026</span>
-                </div>
-                <div class="item-org">Citi · Remote</div>
-                <ul>
-                    <li>Created a UML state diagram of the loan management process.</li>
-                    <li>Researched machine learning systems to assess credit risk and provided recommendations.</li>
-                    <li>Built a Java internal tool visualizing stock market risk in real time.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Cybersecurity Job Simulation (Mastercard · Forage)</span>
-                    <span class="item-date">Sep 2026</span>
-                </div>
-                <div class="item-org">Mastercard · Remote</div>
-                <ul>
-                    <li>Served as an analyst on Mastercard's Security Awareness Team identifying phishing threats.</li>
-                    <li>Analyzed business areas needing stronger security training and implemented training courses and procedures.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Cyber Security Operations Job Simulation (Datacom · Forage)</span>
-                    <span class="item-date">Aug 2026</span>
-                </div>
-                <div class="item-org">Datacom · Remote</div>
-                <ul>
-                    <li>Completed a simulation focused on how Datacom's cybersecurity team helps protect its clients.</li>
-                    <li>Investigated a cyberattack and produced a comprehensive report documenting findings and outlining key recommendations to improve a client's cybersecurity posture.</li>
-                    <li>Conducted a comprehensive risk assessment to identify vulnerabilities and prioritize remediation strategies.</li>
-                    <li>Applied analytical skills, OSINT research, and security analysis to deliver actionable risk management recommendations.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Advanced Software Engineering Job Simulation (Walmart USA · Forage)</span>
-                    <span class="item-date">Aug 2026</span>
-                </div>
-                <div class="item-org">Walmart USA · Remote</div>
-                <ul>
-                    <li>Developed a novel heap data structure in Java for Walmart's shipping department.</li>
-                    <li>Designed a UML class diagram for a data processor with multiple operating modes and database connections.</li>
-                    <li>Created an entity relationship diagram for a new database meeting Walmart pet department requirements.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineering Job Simulation (Commonwealth Bank · Forage)</span>
-                    <span class="item-date">Aug 2026</span>
-                </div>
-                <div class="item-org">Commonwealth Bank · Remote</div>
-                <ul>
-                    <li>Completed a job simulation focused on backend and frontend development for Commonwealth Bank's Software Engineering team.</li>
-                    <li>Extended the backend using C# to enable icons, gaining proficiency in .NET, MongoDB, Postman, and Git.</li>
-                    <li>Modified an existing React/Redux frontend to enable icons, expanding expertise in React, Redux, TypeScript, NPM, and Git.</li>
-                    <li>Strengthened coding skills with C#, xUnit, and .NET unit testing, ensuring comprehensive code coverage and support for icons.</li>
-                    <li>Improved Git and GitHub skills, emphasizing effective communication through the submission of changes for team review.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineering Job Simulation (HPE · Forage)</span>
-                    <span class="item-date">Aug 2026</span>
-                </div>
-                <div class="item-org">Hewlett Packard Enterprise (HPE) · Remote</div>
-                <ul>
-                    <li>Wrote a proposal for a RESTful web service to manage a list of employees.</li>
-                    <li>Built a web server application in Java Spring Boot that can accept and respond to HTTP requests as well as support uploading JSON data.</li>
-                    <li>Developed and ran a set of unit tests to assess my Java Spring Boot application's performance.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="item-header">
+            <div class="item">
+                <div class="item-head">
                     <span class="item-title">Frontend Software Engineer</span>
                     <span class="item-date">Nov 2025 – Feb 2026</span>
                 </div>
-                <div class="item-org">ElCode – United Kingdom (Remote, Part Time)</div>
-                <ul>
+                <div class="item-org">ElCode <span class="sep">·</span> United Kingdom <span class="sep">·</span> Remote, Part-time</div>
+                <ul class="bullets">
                     <li>Built responsive frontend applications using React.js and modern JavaScript frameworks.</li>
                     <li>Integrated frontend UIs with backend APIs ensuring secure and efficient data exchange.</li>
                     <li>Conducted testing and debugging to improve application performance and reliability.</li>
@@ -512,13 +324,13 @@
                 </ul>
             </div>
 
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineer (Full Stack) · Freelance</span>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Software Engineer (Full Stack), Freelance<span class="badge">Current</span></span>
                     <span class="item-date">Jan 2025 – Present</span>
                 </div>
-                <div class="item-org">Nairobi, Kenya (Remote)</div>
-                <ul>
+                <div class="item-org">Self-employed <span class="sep">·</span> Nairobi, Kenya <span class="sep">·</span> Remote</div>
+                <ul class="bullets">
                     <li>Deliver full-stack web applications with React frontends and Node.js/Express backends.</li>
                     <li>Implemented secure authentication systems using JWT and Role-Based Access Control (RBAC).</li>
                     <li>Designed PostgreSQL and MongoDB schemas with optimized queries for scalable data access.</li>
@@ -527,65 +339,31 @@
                 </ul>
             </div>
 
-            <div class="experience-item">
-                <div class="item-header">
-                    <span class="item-title">IT Intern – Network & Systems Support</span>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">IT Intern – Network &amp; Systems Support</span>
                     <span class="item-date">Jun 2022 – Sep 2022</span>
                 </div>
-                <div class="item-org">County Government of Bungoma – Kenya</div>
-                <ul>
-                    <li>Assisted in installing and configuring wireless and wired network infrastructure across
-                        government offices.</li>
-                    <li>Led system upgrades from Windows 7 to Windows 10 improving system security and operational
-                        efficiency.</li>
-                    <li>Diagnosed and resolved network connectivity and hardware issues reducing downtime.</li>
+                <div class="item-org">County Government of Bungoma <span class="sep">·</span> Kenya</div>
+                <ul class="bullets">
+                    <li>Assisted in installing and configuring wireless and wired network infrastructure across government offices.</li>
+                    <li>Led system upgrades from Windows 7 to Windows 10, improving system security and operational efficiency.</li>
+                    <li>Diagnosed and resolved network connectivity and hardware issues, reducing downtime.</li>
                     <li>Supported preventive IT maintenance and implementation of cybersecurity best practices.</li>
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>Core Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <strong>Frontend</strong>
-                    <div class="skill-list">React.js, Redux / State Management, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap CSS,
-                        Responsive UI, NPM / Package Management</div>
-                </div>
-                <div class="skill-category">
-                    <strong>Backend</strong>
-                    <div class="skill-list">Node.js, Express.js, C# / .NET, Python, Flask, Java / Spring Boot, REST API Development, API Development, PostgreSQL, MySQL, MongoDB / NoSQL, Mongoose, Prisma ORM, SQL, JSON, HTTP, HTTP Client Libraries</div>
-                </div>
-                <div class="skill-category">
-                    <strong>Testing & Quality</strong>
-                    <div class="skill-list">Jest, Cypress, JUnit, Test Frameworks, Unit Testing, xUnit / C# Unit Testing, Postman / API Testing, TDD, CI/CD (GitHub Actions), Unit & E2E Testing</div>
-                </div>
-                <div class="skill-category">
-                    <strong>Cybersecurity & Networking</strong>
-                    <div class="skill-list">Information Security, Security Analysis, Risk Assessment, Risk Management, OSINT, TCP/IP, Network Security, Firewalls, VPNs, IDS/IPS, Wireshark, SIEM
-                        (Splunk), IAM</div>
-                </div>
-                <div class="skill-category">
-                    <strong>DevOps & Systems</strong>
-                    <div class="skill-list">Linux Administration, Shell Scripting, Docker, MCP Servers, Cron Jobs (node-cron), AWS Cloud
-                        Security, HPE GreenLake, Git / GitHub, Version Control</div>
-                </div>
-            </div>
-        </section>
+            <h2><span class="n">03</span> Selected Projects</h2>
 
-        <section>
-            <h2>Project Experience</h2>
-            <p class="summary" style="margin-bottom: 24px; font-size: 0.95rem; color: var(--text-muted);">
-                Selected full stack applications demonstrating frontend UI, backend API, and database engineering.
-            </p>
-
-            <div class="project-item">
-                <div class="item-header">
-                    <span class="item-title">PalaceApp (Enterprise Resource Management System)</span>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">PalaceApp – Enterprise Resource Management System</span>
                     <span class="item-date">Full-Stack Software Engineer</span>
                 </div>
-                <div class="item-org">TypeScript, React, Node.js, Express, PostgreSQL, Prisma ORM, Redis, Socket.io, IndexedDB (Dexie.js), PWA</div>
-                <ul>
+                <p class="stack"><b>Stack:</b> TypeScript, React, Node.js, Express, PostgreSQL, Prisma ORM, Redis, Socket.io, IndexedDB (Dexie.js), PWA</p>
+                <ul class="bullets">
                     <li>Architected and successfully deployed an offline-first enterprise PWA currently managing operations for 100 active users, implementing a custom IndexedDB background sync daemon to ensure zero data loss in volatile network conditions.</li>
                     <li>Optimized system latency and reduced API load by &gt;80% by replacing legacy HTTP polling with an event-driven WebSocket architecture and Redis-backed cache invalidation for instant, global state synchronization.</li>
                     <li>Engineered complex state-machine workflows for financial ledgers, inventory repair requests, and multi-tier approval chains using Prisma ORM, enforcing strict data integrity and role-based access control (RBAC).</li>
@@ -593,84 +371,122 @@
                 </ul>
             </div>
 
-            <div class="project-item">
-                <div class="item-header">
-                    <span class="item-title">Enterprise Project Tracker Platform</span>
-                </div>
-                <div class="item-org">Node.js, Express, PostgreSQL, TypeScript, Prisma</div>
-                <ul>
-                    <li>Developed a full-stack project management platform enabling teams to manage projects, tasks, and
-                        reporting workflows.</li>
-                    <li>Implemented secure APIs and role-based access control improving collaboration and reporting
-                        efficiency.</li>
+            <div class="item">
+                <div class="item-head"><span class="item-title">Enterprise Project Tracker Platform</span></div>
+                <p class="stack"><b>Stack:</b> Node.js, Express, PostgreSQL, TypeScript, Prisma</p>
+                <ul class="bullets">
+                    <li>Developed a full-stack project management platform enabling teams to manage projects, tasks, and reporting workflows.</li>
+                    <li>Implemented secure APIs and role-based access control, improving collaboration and reporting efficiency.</li>
                 </ul>
             </div>
 
-            <div class="project-item">
-                <div class="item-header">
-                    <span class="item-title">CineHub – Movie Aggregator Platform</span>
-                </div>
-                <div class="item-org">HTML, CSS, JavaScript, Node.js, Express, MongoDB, Mongoose, TMDB API, OMDb, Utelly, node-cron</div>
-                <ul>
+            <div class="item">
+                <div class="item-head"><span class="item-title">CineHub – Movie Aggregator Platform</span></div>
+                <p class="stack"><b>Stack:</b> HTML, CSS, JavaScript, Node.js, Express, MongoDB, Mongoose, TMDB API, OMDb, Utelly, node-cron</p>
+                <ul class="bullets">
                     <li>Built a Netflix-style movie discovery platform with holographic UI, aggregating metadata from TMDB, OMDb, and Utelly across trending, popular, new release, and genre-based rows.</li>
                     <li>Implemented movie detail pages with trailer playback, live search with TMDB fallback, localStorage watchlists, and automated 6-hour catalog sync via node-cron.</li>
                 </ul>
             </div>
 
-            <div class="project-item">
-                <div class="item-header">
-                    <span class="item-title">Secure Event Management System</span>
-                </div>
-                <div class="item-org">Flask, React.js, MySQL, JWT Authentication</div>
-                <ul>
-                    <li>Developed a secure event registration platform supporting user authentication and event
-                        management.</li>
+            <div class="item">
+                <div class="item-head"><span class="item-title">Secure Event Management System</span></div>
+                <p class="stack"><b>Stack:</b> Flask, React.js, MySQL, JWT Authentication</p>
+                <ul class="bullets">
+                    <li>Developed a secure event registration platform supporting user authentication and event management.</li>
                     <li>Implemented encrypted authentication and secure APIs to protect user data.</li>
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>Education</h2>
-            <div class="education-item">
-                <div class="item-header">
-                    <span class="item-title">BSc. Microprocessor and Instrumentation Technology</span>
-                    <span class="item-date">September 2019 – June 2023</span>
-                </div>
-                <div class="item-org">University of Nairobi | Nairobi, Kenya</div>
-                <ul>
-                    <li>Relevant coursework: Nuclear Physics, Atomic Physics, Physics of Materials, Electricity and Magnetism I &amp; II, Statistical Physics, Antenna Theory &amp; Radiowave Propagation, Physical Optics, Signal Recovery and Processing, Control Systems, Mathematical Physics, Microwaves Theory and Devices, Database Systems, Distributed Systems, Operating Systems, Data Structures and Algorithms, Mobile Communication, Computer Security, Embedded Systems, Computing, Programming C++.</li>
-                </ul>
-            </div>
-            <div class="education-item">
-                <div class="item-header">
-                    <span class="item-title">Software Engineering – Full Stack Development</span>
-                    <span class="item-date">2025</span>
-                </div>
-                <div class="item-org">Moringa School</div>
-            </div>
+            <h2><span class="n">04</span> Core Skills</h2>
+            <dl class="skills">
+                <dt>Frontend</dt>
+                <dd>React.js, Redux / State Management, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap CSS, Responsive UI, NPM / Package Management</dd>
+                <dt>Backend</dt>
+                <dd>Node.js, Express.js, C# / .NET, Python, Flask, Java / Spring Boot, REST API Development, PostgreSQL, MySQL, MongoDB / NoSQL, Mongoose, Prisma ORM, SQL, JSON, HTTP, HTTP Client Libraries</dd>
+                <dt>Testing &amp; Quality</dt>
+                <dd>Jest, Cypress, JUnit, xUnit / C# Unit Testing, Unit &amp; E2E Testing, Postman / API Testing, TDD, CI/CD (GitHub Actions)</dd>
+                <dt>DevOps &amp; Systems</dt>
+                <dd>Linux Administration, Shell Scripting, Docker, MCP Servers, Cron Jobs (node-cron), AWS Cloud Security, HPE GreenLake, Git / GitHub</dd>
+                <dt>Security &amp; Networking</dt>
+                <dd>Information Security, Security Analysis, Risk Assessment &amp; Management, OSINT, TCP/IP, Network Security, Firewalls, VPNs, IDS/IPS, Wireshark, SIEM (Splunk), IAM</dd>
+            </dl>
         </section>
 
         <section>
-            <h2>Certifications</h2>
-            <ul>
-                <li>H2 Ventures Venture Capital Job Simulation | Forage (Sep 2026)</li>
-                <li>Skyscanner Front-End Software Engineering Job Simulation | Forage (Sep 2026)</li>
-                <li>Datacom Software Development Job Simulation | Forage (Sep 2026)</li>
-                <li>Skyscanner Software Engineering Job Simulation | Forage (Sep 2026)</li>
-                <li>Citi Technology Software Development Job Simulation | Forage (Sep 2026)</li>
-                <li>Mastercard Cybersecurity Job Simulation | Forage (Sep 2026)</li>
-                <li>Datacom Cyber Security Operations Job Simulation | Forage (Aug 2026)</li>
-                <li>Walmart USA Advanced Software Engineering Job Simulation | Forage (Aug 2026)</li>
-                <li>Commonwealth Bank Software Engineering Job Simulation | Forage (Aug 2026)</li>
-                <li>Hewlett Packard Enterprise (HPE) Software Engineering Job Simulation | Forage (Aug 2026)</li>
-                <li>Google Cybersecurity Professional Certificate V2 | Coursera (Apr 2024)</li>
-                <li>Cisco Introduction to Cybersecurity</li>
-                <li>African Management Institute (AMI) Leadership Program</li>
+            <h2><span class="n">05</span> Virtual Work Experience · Forage</h2>
+            <ul class="sims">
+                <li><span class="what"><b>H2 Ventures</b> – Venture Capital: startup evaluation, comparable analysis and VC financial modelling.</span><span class="when">Sep 2026</span></li>
+                <li><span class="what"><b>Skyscanner</b> – Front-End Software Engineering: React travel date picker with the Backpack library and automated tests.</span><span class="when">Sep 2026</span></li>
+                <li><span class="what"><b>Datacom</b> – Software Development: reviewed a web application, found the root cause of bugs and implemented a fix.</span><span class="when">Sep 2026</span></li>
+                <li><span class="what"><b>Skyscanner</b> – Software Engineering: Dropwizard microservice for car rentals and hotels; Android itinerary app with Backpack.</span><span class="when">Sep 2026</span></li>
+                <li><span class="what"><b>Citi</b> – Technology Software Development: UML state diagram, ML credit-risk research, real-time Java stock-risk tool.</span><span class="when">Sep 2026</span></li>
+                <li><span class="what"><b>Mastercard</b> – Cybersecurity: phishing threat analysis and security-awareness training design.</span><span class="when">Sep 2026</span></li>
+                <li><span class="what"><b>Datacom</b> – Cyber Security Operations: cyberattack investigation report, risk assessment and OSINT-based recommendations.</span><span class="when">Aug 2026</span></li>
+                <li><span class="what"><b>Walmart USA</b> – Advanced Software Engineering: novel heap data structure in Java, UML class diagram, ER diagram.</span><span class="when">Aug 2026</span></li>
+                <li><span class="what"><b>Commonwealth Bank</b> – Software Engineering: C#/.NET and MongoDB backend plus React/Redux frontend changes with xUnit tests.</span><span class="when">Aug 2026</span></li>
+                <li><span class="what"><b>Hewlett Packard Enterprise</b> – Software Engineering: RESTful employee service in Java Spring Boot with unit tests.</span><span class="when">Aug 2026</span></li>
             </ul>
         </section>
 
-    </div>
-</body>
+        <div class="cols">
+            <section>
+                <h2><span class="n">06</span> Education</h2>
+                <div class="item">
+                    <div class="item-head"><span class="item-title">BSc. Microprocessor and Instrumentation Technology</span></div>
+                    <div class="item-org">University of Nairobi <span class="sep">·</span> Nairobi, Kenya</div>
+                    <p class="item-date" style="margin-top:2px">Sep 2019 – Jun 2023</p>
+                    <p class="stack"><b>Relevant coursework:</b> Data Structures and Algorithms, Database Systems, Distributed Systems, Operating Systems, Computer Security, Embedded Systems, Programming C++, Computing, Mobile Communication, Control Systems, Signal Recovery and Processing, Microwaves Theory and Devices, Antenna Theory &amp; Radiowave Propagation, Mathematical Physics, Statistical Physics, Electricity and Magnetism I &amp; II, Physical Optics, Physics of Materials, Nuclear Physics, Atomic Physics.</p>
+                </div>
+                <div class="item">
+                    <div class="item-head"><span class="item-title">Software Engineering – Full Stack Development</span></div>
+                    <div class="item-org">Moringa School <span class="sep">·</span> Nairobi, Kenya</div>
+                    <p class="item-date" style="margin-top:2px">May 2025 – Nov 2025</p>
+                </div>
+            </section>
 
+            <section>
+                <h2><span class="n">07</span> Certifications</h2>
+                <ul class="certs">
+                    <li><span>Google Cybersecurity Professional Certificate V2 <span class="who">· Coursera</span></span><span class="item-date">Apr 2024</span></li>
+                    <li><span>Introduction to Cybersecurity <span class="who">· Cisco</span></span><span class="item-date">Apr 2024</span></li>
+                    <li><span>Software Development Certificate <span class="who">· Moringa School</span></span></li>
+                    <li><span>Leadership Program <span class="who">· African Management Institute</span></span></li>
+                </ul>
+            </section>
+        </div>
+
+        <footer class="cv-foot">
+            <span>Samuel Soita · Full Stack Software Engineer</span>
+            <span>References available on request</span>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('themeBtn');
+            var sun = document.getElementById('iconSun');
+            var moon = document.getElementById('iconMoon');
+            function sync() {
+                var light = root.classList.contains('light');
+                sun.style.display = light ? 'none' : '';
+                moon.style.display = light ? '' : 'none';
+                btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', light ? '#eef0f7' : '#0a0a0c');
+            }
+            btn.addEventListener('click', function () {
+                var light = !root.classList.contains('light');
+                root.classList.add('theme-anim');
+                root.classList.toggle('light', light);
+                try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+                setTimeout(function () { root.classList.remove('theme-anim'); }, 350);
+                sync();
+            });
+            sync();
+        })();
+    </script>
+</body>
 </html>

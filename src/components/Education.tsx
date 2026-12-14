@@ -1,115 +1,93 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Award, BookOpen } from 'lucide-react';
+import { Award, ChevronDown, GraduationCap } from 'lucide-react';
+import { SectionHeading } from './SectionHeading';
+import { certificates, simulations } from '../data/credentials';
 
 const education = [
     {
         institution: 'Moringa School',
-        degree: 'Software Engineering Full stack development',
+        place: 'Nairobi, Kenya',
+        degree: 'Software Engineering: Full Stack Development',
         period: 'May 2025 – Nov 2025',
-        focus: 'Comprehensive Software Engineering, Full Stack Web Development (HTML/CSS, JavaScript, Python/Flask, React), System Design, and Database Management.'
+        focus: ['Full stack web development (HTML/CSS, JavaScript, React)', 'Python / Flask', 'System design', 'Database management'],
     },
     {
-        institution: 'University of Nairobi | Nairobi, Kenya',
+        institution: 'University of Nairobi',
+        place: 'Nairobi, Kenya',
         degree: 'BSc. Microprocessor and Instrumentation Technology',
-        period: 'September 2019 – June 2023',
-        focus: 'Nuclear Physics, Atomic Physics, Physics of Materials, Electricity and Magnetism I & II, Statistical Physics, Antenna Theory & Radiowave Propagation, Physical Optics, Signal Recovery and Processing, Control Systems, Mathematical Physics, Microwaves Theory and Devices, Database Systems, Distributed Systems, Operating Systems, Data Structures and Algorithms, Mobile Communication, Computer Security, Embedded Systems, Computing, Programming C++.'
-    }
+        period: 'Sep 2019 – Jun 2023',
+        focus: [
+            'Data Structures and Algorithms', 'Database Systems', 'Distributed Systems', 'Operating Systems', 'Computer Security',
+            'Embedded Systems', 'Programming (C++)', 'Mobile Communication', 'Control Systems', 'Signal Recovery and Processing',
+            'Microwaves Theory and Devices', 'Antenna Theory & Radiowave Propagation', 'Mathematical Physics', 'Statistical Physics',
+            'Electricity and Magnetism I & II', 'Physical Optics', 'Physics of Materials', 'Nuclear Physics', 'Atomic Physics', 'Computing',
+        ],
+    },
 ];
 
-const certifications = [
-    'H2 Ventures Venture Capital Job Simulation | Forage | September 2026',
-    'Skyscanner Front-End Software Engineering Job Simulation | Forage | September 2026',
-    'Datacom Software Development Job Simulation | Forage | September 2026',
-    'Skyscanner Software Engineering Job Simulation | Forage | September 2026',
-    'Citi Technology Software Development Job Simulation | Forage | September 2026',
-    'Mastercard Cybersecurity Job Simulation | Forage | September 2026',
-    'Datacom Cyber Security Operations Job Simulation | Forage | August 2026',
-    'Walmart USA Advanced Software Engineering Job Simulation | Forage | August 2026',
-    'Commonwealth Bank Software Engineering Job Simulation | Forage | August 2026',
-    'HPE Software Engineering Job Simulation | Forage | August 2026',
-    'Google Cybersecurity Professional Certificate V2 | Coursera | April 2024',
-    'Introduction to Cybersecurity | CISCO | April 2024',
-    'African Management Institute (AMI) Program',
-    'Software Development Certificate (Moringa School)'
-];
+const SHOWN = 6;
 
-export const Education = () => {
+const EduRow = ({ edu }: { edu: (typeof education)[number] }) => {
+    const [all, setAll] = useState(false);
+    const list = all ? edu.focus : edu.focus.slice(0, SHOWN);
     return (
-        <section id="education" className="py-24 relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6">
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    className="mb-16 flex flex-col items-center text-center"
-                >
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text-cyan">Academic Foundation</h2>
-                    <div className="h-1 w-20 bg-holographic-cyan rounded-full" />
-                </motion.div>
-
-                <div className="grid lg:grid-cols-3 gap-12">
-                    <div className="lg:col-span-2 space-y-8">
-                        {education.map((edu) => (
-                            <motion.div
-                                key={edu.institution}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                className="glass-card p-8 border-l-4 border-holographic-cyan"
-                            >
-                                <div className="flex items-center space-x-4 mb-4">
-                                    <div className="w-10 h-10 rounded-full bg-holographic-cyan/10 flex items-center justify-center text-holographic-cyan">
-                                        <GraduationCap size={20} />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-white">{edu.institution}</h3>
-                                        <p className="text-sm text-holographic-cyan italic">{edu.degree}</p>
-                                    </div>
-                                    <span className="ml-auto text-xs text-gray-500 font-mono">{edu.period}</span>
-                                </div>
-                                <p className="text-gray-400 text-sm leading-relaxed border-t border-white/5 pt-4">
-                                    <span className="text-holographic-cyan font-bold mr-2 uppercase text-[10px] tracking-widest">Focus:</span>
-                                    {edu.focus}
-                                </p>
-                            </motion.div>
-                        ))}
+        <motion.li initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="spot relative overflow-hidden rounded-3xl border border-white/10 bg-surface/90 p-6">
+            <div className="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-5">
+                <p className="font-mono text-xs text-gray-500 pt-1">{edu.period}</p>
+                <div>
+                    <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
+                        <GraduationCap size={18} className="text-holographic-cyan" /> {edu.degree}
+                    </h3>
+                    <p className="text-sm text-gray-400">{edu.institution} · {edu.place}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        {list.map(f => <span key={f} className="chip">{f}</span>)}
+                        {edu.focus.length > SHOWN && (
+                            <button onClick={() => setAll(a => !a)} className="inline-flex items-center gap-1 px-2 text-xs font-medium text-gray-400 hover:text-white" aria-expanded={all}>
+                                {all ? 'Show less' : `+${edu.focus.length - SHOWN} more`}
+                                <ChevronDown size={13} className={all ? 'rotate-180' : ''} />
+                            </button>
+                        )}
                     </div>
-
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        className="holographic-card p-8 bg-gradient-to-b from-holographic-purple/10 to-transparent"
-                    >
-                        <div className="flex items-center space-x-3 mb-8">
-                            <Award className="text-holographic-purple" />
-                            <h3 className="text-xl font-bold text-white">Certifications</h3>
-                        </div>
-                        <ul className="space-y-4">
-                            {certifications.map(cert => (
-                                <li key={cert} className="flex items-center text-sm text-gray-400 group">
-                                    <div className="w-2 h-2 rounded-full bg-holographic-purple mr-3 group-hover:scale-150 transition-transform" />
-                                    <span className="group-hover:text-holographic-purple transition-colors">{cert}</span>
-                                </li>
-                            ))}
-                        </ul>
-
-                        <div className="mt-12 p-6 glass-card bg-holographic-purple/5 border-holographic-purple/20">
-                            <div className="flex items-center space-x-3 mb-4">
-                                <BookOpen size={18} className="text-holographic-purple" />
-                                <span className="text-xs font-bold uppercase tracking-widest text-holographic-purple">Interests</span>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                                {['AI & Automation', 'Cybersecurity', 'Piano', 'Embedded Systems'].map(interest => (
-                                    <span key={interest} className="text-[10px] px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">
-                                        {interest}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
                 </div>
             </div>
-        </section>
+        </motion.li>
     );
 };
+
+const CertList = ({ title, items }: { title: string; items: { name: string; issuer: string; date: string }[] }) => (
+    <div>
+        <h3 className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500">
+            <Award size={14} /> {title}
+        </h3>
+        <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-3xl border border-white/10 bg-surface/90">
+            {items.map(c => (
+                <li key={c.name + c.issuer} className="flex items-baseline justify-between gap-4 px-4 py-3 hover:bg-white/[0.03] transition-colors">
+                    <span className="text-sm text-gray-200">
+                        {c.name} <span className="text-gray-500">· {c.issuer}</span>
+                    </span>
+                    {c.date && <span className="shrink-0 font-mono text-xs text-gray-500">{c.date}</span>}
+                </li>
+            ))}
+        </ul>
+    </div>
+);
+
+export const Education = () => (
+    <section id="education" className="cv-section">
+        <SectionHeading index="05" title="Education & Certifications" />
+        <ul className="space-y-4">
+            {education.map(e => <EduRow key={e.institution} edu={e} />)}
+        </ul>
+        <div className="mt-10 grid gap-8 xl:grid-cols-2">
+            <CertList title="Certificates" items={certificates} />
+            <CertList title="Job simulations · Forage" items={simulations} />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+            <span className="mr-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500">Interests</span>
+            {['AI & Automation', 'Cybersecurity', 'Embedded Systems', 'Piano'].map(i => (
+                <span key={i} className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">{i}</span>
+            ))}
+        </div>
+    </section>
+);

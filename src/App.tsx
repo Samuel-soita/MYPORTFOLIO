@@ -1,74 +1,70 @@
+import { useCallback, useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Navbar } from './components/Navbar';
+import { CommandPalette } from './components/CommandPalette';
 import { Hero } from './components/Hero';
-import { Skills } from './components/Skills';
+import { About } from './components/About';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
-import { StarBackground } from './components/StarBackground';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { GalaxyBackground } from './components/GalaxyBackground';
+import { DuckCursor } from './components/DuckCursor';
+import { CV_URL, GITHUB, LINKEDIN } from './lib/profile';
 
 function App() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const [palette, setPalette] = useState(false);
+  const closePalette = useCallback(() => setPalette(false), []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPalette(p => !p);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-holographic-dark text-white selection:bg-holographic-cyan/30 overflow-x-hidden">
-      {/* Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-holographic-cyan to-holographic-purple z-[60] origin-left"
-        style={{ scaleX }}
-      />
+    <div className="min-h-screen bg-holographic-dark text-gray-300 antialiased selection:bg-holographic-cyan/30 selection:text-white overflow-x-clip">
+      <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black">
+        Skip to content
+      </a>
+      <motion.div className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-holographic-cyan to-holographic-purple z-[60] origin-left" style={{ scaleX }} />
 
-      {/* Rotating star field */}
-      <StarBackground />
+      <GalaxyBackground />
+      <div className="pointer-events-none fixed inset-0 z-0 pointer-spotlight" aria-hidden="true" />
+      <DuckCursor />
 
-      {/* Global Background Particles/Glows */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[10%] left-[5%] w-[40vw] h-[40vw] bg-holographic-cyan/5 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[10%] right-[5%] w-[40vw] h-[40vw] bg-holographic-purple/5 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
+      <Navbar onOpenPalette={() => setPalette(true)} />
+      <CommandPalette open={palette} onClose={closePalette} />
 
-      <Navbar />
-
-      <main className="relative z-10">
+      <div className="relative z-10">
         <Hero />
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          <Skills />
+        <main className="mx-auto max-w-6xl space-y-32 px-5 pb-16 pt-24 sm:px-8">
+          <About />
           <Experience />
           <Projects />
+          <Skills />
           <Education />
           <Contact />
-        </motion.div>
-      </main>
+        </main>
 
-      <footer className="py-12 border-t border-white/5 text-center text-gray-500 text-sm relative z-10 bg-black/50 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
-          <p>© {new Date().getFullYear()} Samuel Soita. Full Stack Software Engineer.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="https://github.com/Samuel-soita" target="_blank" rel="noopener noreferrer" className="hover:text-holographic-cyan transition-colors uppercase tracking-widest text-[10px] font-bold">
-              GitHub
-            </a>
-            {['LinkedIn'].map(link => (
-              <a key={link} href="#" className="hover:text-holographic-cyan transition-colors uppercase tracking-widest text-[10px] font-bold">
-                {link}
-              </a>
-            ))}
-            <a href="/resume.html" target="_blank" rel="noopener noreferrer" className="hover:text-holographic-cyan transition-colors uppercase tracking-widest text-[10px] font-bold">
-              Resume
-            </a>
+        <footer className="mx-auto flex max-w-6xl flex-col gap-3 border-t border-white/5 px-5 py-10 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>© {new Date().getFullYear()} Samuel Soita · Built with React, TypeScript & a duck.</p>
+          <div className="flex gap-5">
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
+            <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">CV</a>
+            <button onClick={() => setPalette(true)} className="hover:text-white">⌘K</button>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   );
 }

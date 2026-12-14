@@ -6,6 +6,7 @@
   --color-holographic-blue: #0066ff;
   --color-holographic-pink: #ff00e5;
   --color-holographic-dark: #0a0a0c;
+  --color-surface: #0b0b14;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
@@ -200,4 +201,180 @@
   background: #fff;
   box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
   animation: star-twinkle 3s ease-in-out infinite;
+}
+/* ---------------- Duck cursor ---------------- */
+html.duck-cursor,
+html.duck-cursor * {
+  cursor: none !important;
+}
+
+html.duck-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+html.duck-cursor textarea,
+html.duck-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.duck-cursor-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+/* layer 1: mirror around the centre, so the beak tip (29,13) lands at (1,13) when facing left */
+.duck-cursor-duck {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 6px rgba(0, 243, 255, 0.25));
+}
+.duck-cursor-duck[data-face="left"] { transform: scaleX(-1); }
+
+/* layer 2: grow / squish around the beak tip, so the aim point never moves */
+.duck-cursor-scale {
+  width: 100%;
+  height: 100%;
+  transform-origin: 29px 13px;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.duck-cursor-duck[data-hover="true"] .duck-cursor-scale { transform: scale(1.3); }
+.duck-cursor-duck[data-press="true"] .duck-cursor-scale { transform: scale(1.12, 0.8); }
+
+/* layer 3: waddle while moving, also pivoting on the beak tip */
+.duck-waddle { transform-box: view-box; transform-origin: 29px 13px; }
+.duck-cursor-duck[data-moving="true"] .duck-waddle { animation: duck-waddle 0.32s ease-in-out infinite; }
+
+@keyframes duck-waddle {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duck-cursor-duck[data-moving="true"] .duck-waddle { animation: none; }
+  .duck-cursor-scale { transition: none; }
+}
+
+/* soft spotlight that follows the pointer (set by DuckCursor) */
+.pointer-spotlight {
+  background: radial-gradient(600px circle at var(--mx, -999px) var(--my, -999px), rgba(0, 243, 255, 0.06), transparent 40%);
+}
+
+/* ---------------- CV layout ---------------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.cv-section { scroll-margin-top: 6rem; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: #67e8f9;
+  background: rgba(0, 243, 255, 0.08);
+  border: 1px solid rgba(0, 243, 255, 0.15);
+}
+
+.cv-row {
+  border-radius: 0.875rem;
+  border: 1px solid transparent;
+  transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.cv-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* keep body copy crisp over the galaxy */
+main p, main li, main dd, main dt, main h2, main h3, #top p, #top h1 {
+  text-shadow: 0 1px 2px rgba(4, 4, 7, 0.9), 0 0 14px rgba(4, 4, 7, 0.85);
+}
+
+/* cursor-following glow on cards (Linear-style); --x/--y set by DuckCursor's pointer listener */
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(0, 243, 255, 0.09), transparent 45%);
+}
+.spot:hover::after { opacity: 1; }
+
+/* infinite stack strip */
+.marquee { animation: marquee 45s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+/* gradient text is transparent-filled: an inherited text-shadow would show through and darken it */
+.bg-clip-text { text-shadow: none !important; }
+
+/* ================= Light mode =================
+   The site is written dark-first with Tailwind's colour variables, so light mode swaps the palette:
+   "white" ink becomes near-black, "black" becomes white, greys invert, and accents darken to keep AA contrast. */
+html.light {
+  color-scheme: light;
+  --color-white: #0b1020;
+  --color-black: #ffffff;
+  --color-gray-200: #1f2937;
+  --color-gray-300: #334155;
+  --color-gray-400: #475569;
+  --color-gray-500: #64748b;
+  --color-gray-600: #94a3b8;
+  --color-holographic-dark: #f5f6fb;
+  --color-surface: #ffffff;
+  --color-holographic-cyan: #0e7490;
+  --color-holographic-purple: #7c3aed;
+  --color-holographic-pink: #db2777;
+  --color-holographic-blue: #1d4ed8;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-cyan-300: #155e75;
+  --color-sky-300: #0369a1;
+  background-color: #f5f6fb;
+  color: #0b1020;
+}
+
+html.light .chip {
+  color: #155e75;
+  background: rgba(14, 116, 144, 0.08);
+  border-color: rgba(14, 116, 144, 0.22);
+}
+
+html.light main p, html.light main li, html.light main dd, html.light main dt,
+html.light main h2, html.light main h3, html.light #top p, html.light #top h1 {
+  text-shadow: 0 0 12px rgba(245, 246, 251, 0.95), 0 0 2px rgba(245, 246, 251, 0.9);
+}
+
+html.light .pointer-spotlight {
+  background: radial-gradient(600px circle at var(--mx, -999px) var(--my, -999px), rgba(124, 58, 237, 0.06), transparent 40%);
+}
+
+html.light .spot::after {
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(14, 116, 144, 0.08), transparent 45%);
+}
+
+html.light .spot,
+html.light .cv-row:hover {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -18px rgba(15, 23, 42, 0.25);
+}
+
+html.light ::-webkit-scrollbar-track { background: #eef0f7; }
+html.light .duck-cursor-duck { filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.45)); }
+
+/* cross-fade colours when the theme is switched */
+html.theme-anim,
+html.theme-anim * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
 }

@@ -1,159 +1,80 @@
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { Github, ExternalLink, Brain, Wrench, BarChart3, Shield, Database, Code2, Film } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
+import { SectionHeading } from './SectionHeading';
+import { projects, type Project } from '../data/projects';
 
-interface Project {
-    title: string;
-    category: string;
-    tech: string[];
-    problem: string;
-    solution: string;
-    impact: string;
-    icon: ReactNode;
-    image: string;
-    live?: string;
-    github?: string;
-}
-
-const projects: Project[] = [
-    {
-        title: 'PalaceApp',
-        category: 'Enterprise Resource Management',
-        tech: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Redis', 'Socket.io', 'PWA'],
-        problem: 'Legacy HTTP polling bottlenecks and low-connectivity environments hindered complex enterprise resource management, causing data latency and high server loads.',
-        solution: 'Architected an offline-first PWA with a custom IndexedDB background sync daemon, real-time WebSocket (Socket.io) event-driven architecture, and multi-tier RBAC.',
-        impact: 'Successfully deployed into production and actively managing operations for 100+ enterprise users. Reduced API load by >80% and achieved instant global state sync.',
-        icon: <Database className="text-holographic-purple" />,
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
-        live: 'https://palace-pwsetsxc6-samuels-projects-2d3d52d2.vercel.app/login'
-    },
-    {
-        title: 'Project Tracker',
-        category: 'Productivity & Management',
-        tech: ['Node.js', 'Express', 'PostgreSQL', 'TypeScript', 'Prisma', 'Redux'],
-        problem: 'Manual tracking of tasks and team performance caused coordination delays and a lack of real-time visibility into project progress.',
-        solution: 'Engineered a full-stack TypeScript ecosystem featuring role-based access control, real-time CRUD APIs, and automated progress reporting.',
-        impact: 'Streamlined team collaboration, reduced reporting overhead, and provided admins with actionable productivity insights.',
-        icon: <Code2 className="text-holographic-cyan" />,
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-        live: 'https://project-company-tracker-frontend.vercel.app/'
-    },
-    {
-        title: 'CineHub',
-        category: 'Movie Aggregator Platform',
-        tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'TMDB API', 'node-cron'],
-        problem: 'Movie discovery data was fragmented across TMDB, OMDb, and streaming providers, with no unified Netflix-style experience or automated catalog updates.',
-        solution: 'Built a holographic movie aggregator with trending/popular/upcoming rows, genre browsing, 3D tilt cards, trailer playback, live search with TMDB fallback, localStorage watchlists, and 6-hour cron sync via Node.js, Express, and MongoDB.',
-        impact: 'Delivers a single discovery hub with hero banners, movie detail pages, "Where to Watch" links, and hands-free catalog sync — without hosting or streaming content.',
-        icon: <Film className="text-holographic-pink" />,
-        image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80',
-        live: 'https://movie-soko-pac39ekn8-samuels-projects-2d3d52d2.vercel.app/'
-    },
-    {
-        title: 'Event Management System',
-        category: 'System Administration',
-        tech: ['Flask', 'React.js', 'MySQL', 'JWT Authentication'],
-        problem: 'Coordinating multi-user event registrations and managing large datasets manually was prone to security risks and data integrity issues.',
-        solution: 'Designed a secure registration platform with JWT-based authentication and a robust MySQL backend for high-concurrency data handling.',
-        impact: 'Ensured 100% data integrity, provided real-time event analytics, and hardened the system against unauthorized access.',
-        icon: <Shield className="text-holographic-cyan" />,
-        image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80',
-        live: 'https://event-management-system-rosy-delta.vercel.app/'
-    }
-];
-
-export const Projects = () => {
+const ProjectCard = ({ project, idx }: { project: Project; idx: number }) => {
+    const [open, setOpen] = useState(false);
+    const href = project.live || project.github;
     return (
-        <section id="projects" className="py-24 relative overflow-hidden bg-black/40">
-            <div className="max-w-7xl mx-auto px-6">
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    className="mb-16 flex flex-col items-center text-center"
-                >
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text-purple">Full Stack Projects</h2>
-                    <div className="h-1 w-20 bg-holographic-purple rounded-full" />
-                    <p className="mt-6 text-gray-400 max-w-2xl italic">
-                        Production applications spanning frontend UIs, backend APIs, and database-driven features.
-                    </p>
-                </motion.div>
+        <motion.article
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55, delay: idx * 0.06 }}
+            className={`spot group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface/90 transition-colors hover:border-white/20`}
+        >
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className="relative block aspect-[16/9] overflow-hidden">
+                <img src={project.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-95" />
+                <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent" />
+                <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/50 p-2 text-white transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    <ArrowUpRight size={16} />
+                </span>
+            </a>
 
-                <div className="grid lg:grid-cols-2 gap-12">
-                    {projects.map((project, idx) => (
-                        <motion.div
-                            key={project.title}
-                            initial={{ opacity: 0, scale: 0.98 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="holographic-card group flex flex-col h-full hover:border-holographic-purple/50 transition-all duration-500"
-                        >
-                            <div className="relative h-64 overflow-hidden border-b border-white/5">
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 opacity-40 group-hover:opacity-60"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-holographic-dark to-transparent pointer-events-none" />
-                                <div className="absolute bottom-6 left-8 flex items-end space-x-4">
-                                    <div className="glass-card p-3 shadow-[0_0_20px_rgba(157,0,255,0.2)]">
-                                        {project.icon}
-                                    </div>
-                                    <div>
-                                        <span className="text-[10px] uppercase tracking-[0.25em] text-holographic-cyan font-bold block mb-1">{project.category}</span>
-                                        <h3 className="text-2xl font-bold text-white tracking-tight">{project.title}</h3>
-                                    </div>
-                                </div>
-                                <div className="absolute top-6 right-8 flex space-x-3">
-                                    {project.github && (
-                                        <motion.a whileHover={{ y: -2 }} href={project.github} target="_blank" rel="noopener noreferrer" className="p-2 glass-card hover:bg-white/10 transition-colors"><Github size={18} /></motion.a>
-                                    )}
-                                    {project.live && (
-                                        <motion.a whileHover={{ y: -2 }} href={project.live} target="_blank" rel="noopener noreferrer" className="p-2 glass-card hover:bg-white/10 transition-colors"><ExternalLink size={18} /></motion.a>
-                                    )}
-                                </div>
-                            </div>
+            <div className="flex flex-1 flex-col p-6 md:p-7">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">
+                    <span className="rounded-md bg-white/5 p-1">{project.icon}</span> {project.category}
+                </div>
+                <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">{project.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-gray-400">{project.solution}</p>
+                <p className="mt-4 rounded-2xl border border-holographic-cyan/15 bg-holographic-cyan/[0.06] p-4 text-sm leading-relaxed text-gray-200">
+                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.18em] text-holographic-cyan">Impact</span>
+                    {project.impact}
+                </p>
 
-                            <div className="p-8 flex-grow space-y-6">
-                                <div className="space-y-4">
-                                    <div className="flex items-start">
-                                        <div className="mt-1 mr-3 p-1 rounded bg-holographic-cyan/10 text-holographic-cyan"><Brain size={14} /></div>
-                                        <div>
-                                            <h4 className="text-[10px] font-bold uppercase tracking-widest text-holographic-cyan mb-1">Problem</h4>
-                                            <p className="text-sm text-gray-400 leading-relaxed">{project.problem}</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start">
-                                        <div className="mt-1 mr-3 p-1 rounded bg-holographic-purple/10 text-holographic-purple"><Wrench size={14} /></div>
-                                        <div>
-                                            <h4 className="text-[10px] font-bold uppercase tracking-widest text-holographic-purple mb-1">Solution</h4>
-                                            <p className="text-sm text-gray-400 leading-relaxed">{project.solution}</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start">
-                                        <div className="mt-1 mr-3 p-1 rounded bg-holographic-pink/10 text-holographic-pink"><BarChart3 size={14} /></div>
-                                        <div>
-                                            <h4 className="text-[10px] font-bold uppercase tracking-widest text-holographic-pink mb-1">Impact</h4>
-                                            <p className="text-sm text-gray-400 leading-relaxed font-medium">{project.impact}</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="pt-6 border-t border-white/5 flex flex-wrap gap-2">
-                                    {project.tech.map(t => (
-                                        <span key={t} className="text-[9px] px-2 py-1 rounded bg-white/5 border border-white/5 text-gray-500 hover:text-holographic-cyan hover:border-holographic-cyan/30 transition-all cursor-default font-mono">
-                                            {t}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
+                <AnimatePresence initial={false}>
+                    {open && (
+                        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
+                            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">The problem</p>
+                            <p className="mt-1.5 text-sm leading-relaxed text-gray-300">{project.problem}</p>
                         </motion.div>
-                    ))}
+                    )}
+                </AnimatePresence>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tech.map(t => <span key={t} className="chip">{t}</span>)}
+                </div>
+
+                <div className="mt-auto flex items-center gap-5 pt-6 text-sm">
+                    <button onClick={() => setOpen(o => !o)} aria-expanded={open} className="inline-flex items-center gap-1 font-medium text-gray-400 hover:text-white transition-colors">
+                        {open ? 'Hide case study' : 'Read case study'} <ChevronDown size={15} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+                    </button>
+                    {project.live && (
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-holographic-cyan hover:text-cyan-300">
+                            Live demo <ArrowUpRight size={14} />
+                        </a>
+                    )}
+                    {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-gray-400 hover:text-white">
+                            <Github size={14} /> Code
+                        </a>
+                    )}
                 </div>
             </div>
-        </section>
+        </motion.article>
     );
 };
+
+export const Projects = () => (
+    <section id="projects" className="cv-section">
+        <SectionHeading index="03" title="Selected work" kicker="Production applications spanning frontend UIs, backend APIs and database-driven features." />
+        <div className="grid gap-5 md:grid-cols-2">
+            {projects.map((p, i) => <ProjectCard key={p.title} project={p} idx={i} />)}
+        </div>
+        <a href="https://github.com/Samuel-soita" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-holographic-cyan transition-colors">
+            More on GitHub <ArrowUpRight size={15} />
+        </a>
+    </section>
+);

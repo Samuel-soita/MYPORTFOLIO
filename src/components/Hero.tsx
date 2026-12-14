@@ -1,145 +1,103 @@
 import { motion } from 'framer-motion';
-import { Code2, Cpu, ArrowRight, ExternalLink, Layers, Server } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, MapPin } from 'lucide-react';
 import soitaPhoto from '../assets/soita.png';
+import { CV_URL, currentRoles, stack } from '../lib/profile';
 
-export const Hero = () => {
-    return (
-        <section id="about" className="relative min-h-screen flex items-center justify-center pt-20 pb-32 overflow-hidden bg-holographic-dark">
-            {/* Dynamic Background Elements */}
-            <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-holographic-cyan/5 rounded-full blur-[140px] animate-pulse pointer-events-none" />
-            <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-holographic-purple/5 rounded-full blur-[140px] animate-pulse pointer-events-none" style={{ animationDelay: '3s' }} />
+const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
-            {/* Subtle Grid Interaction */}
-            <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(0,243,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(0,243,255,0.1)_1px,transparent_1px)] bg-[size:50px_50px]" />
-
-            <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10 text-center lg:text-left">
-                <motion.div
-                    initial={{ opacity: 0, x: -60 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                >
-                    <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full border border-holographic-cyan/20 bg-holographic-cyan/5 mb-8">
-                        <Code2 size={16} className="text-holographic-cyan" />
-                        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-holographic-cyan">Full Stack Software Engineer · Frontend & Backend</span>
-                    </div>
-
-                    <h1 className="text-5xl sm:text-6xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter">
-                        <motion.span
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            className="block"
-                        >
-                            Full Stack
-                        </motion.span>
-                        <motion.span
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.4 }}
-                            className="text-holographic-cyan neon-text-cyan italic block"
-                        >
-                            Software
-                        </motion.span>
-                        <motion.span
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.6 }}
-                            className="bg-gradient-to-r from-holographic-cyan via-holographic-purple to-holographic-pink bg-clip-text text-transparent block"
-                        >
-                            Engineer
-                        </motion.span>
-                    </h1>
-
-                    <p className="text-white text-xl md:text-2xl font-semibold mb-4 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        I design, build, and ship production-ready frontend and backend applications.
-                    </p>
-
-                    <p className="text-gray-400 text-lg md:text-xl mb-12 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                        Junior-to-mid level software engineer with hands-on experience across React, TypeScript, Node.js, and PostgreSQL — from REST APIs and database design to responsive UIs deployed in production.
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
-                        <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            href="#projects"
-                            className="holographic-button group w-full sm:w-auto flex items-center justify-center"
-                        >
-                            View My Projects
-                            <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                        </motion.a>
-                        <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            href="/resume.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-8 py-3 rounded-full border border-white/10 transition-all font-bold text-gray-300 w-full sm:w-auto flex items-center justify-center hover:bg-white/5"
-                        >
-                            Resume
-                            <ExternalLink size={14} className="ml-2 opacity-50" />
-                        </motion.a>
-                    </div>
-
-                    <div className="mt-16 grid grid-cols-3 gap-8 max-w-md mx-auto lg:mx-0 pt-12 border-t border-white/5">
-                        {[
-                            { label: 'Frontend', val: 'React/TS' },
-                            { label: 'Backend', val: 'Node.js' },
-                            { label: 'Databases', val: 'SQL + NoSQL' }
-                        ].map((stat, i) => (
-                            <div key={i} className="flex flex-col">
-                                <span className="text-xl font-black text-white flex items-center">{stat.val}</span>
-                                <span className="text-[8px] uppercase tracking-widest text-gray-500 mt-1 font-bold">{stat.label}</span>
-                            </div>
-                        ))}
-                    </div>
+/** Full-viewport opening: big editorial type on the left, the photo in an orbit frame on the right. */
+export const Hero = () => (
+    <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-10">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.25fr_1fr]">
+            <div>
+                <motion.div {...rise(0.05)} className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                    <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                    </span>
+                    Available for new opportunities
                 </motion.div>
 
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1.2, ease: "circOut" }}
-                    className="relative flex justify-center lg:justify-end"
-                >
-                    {/* Advanced Holographic Frame */}
-                    <div className="relative w-80 h-96 md:w-[450px] md:h-[550px]">
-                        {/* Orbits & Rings */}
-                        <div className="absolute inset-0 border-[1px] border-holographic-cyan/10 rounded-[4rem] animate-[spin_20s_linear_infinite]" />
-                        <div className="absolute inset-4 border-[1px] border-holographic-purple/10 rounded-[3.5rem] animate-[spin_15s_linear_infinite_reverse]" />
+                <motion.p {...rise(0.12)} className="mt-8 text-sm font-medium uppercase tracking-[0.3em] text-gray-400">
+                    Samuel Soita · Full Stack Software Engineer
+                </motion.p>
 
-                        {/* Tech Floaties */}
-                        <motion.div animate={{ y: [0, -20, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="absolute -top-6 -right-6 w-16 h-16 glass-card flex items-center justify-center text-holographic-cyan shadow-[0_0_20px_rgba(0,243,255,0.2)]">
-                            <Cpu size={28} />
-                        </motion.div>
-                        <motion.div animate={{ y: [0, 20, 0] }} transition={{ repeat: Infinity, duration: 5, delay: 0.5 }} className="absolute bottom-12 -left-10 w-16 h-16 glass-card flex items-center justify-center text-holographic-purple shadow-[0_0_20px_rgba(157,0,255,0.2)]">
-                            <Server size={28} />
-                        </motion.div>
-                        <motion.div animate={{ x: [0, 15, 0] }} transition={{ repeat: Infinity, duration: 6 }} className="absolute top-1/2 -right-12 w-14 h-14 glass-card flex items-center justify-center text-holographic-pink">
-                            <Layers size={24} />
-                        </motion.div>
+                <motion.h1 {...rise(0.2)} className="mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4rem] xl:text-[4.25rem] font-extrabold tracking-[-0.035em] text-white">
+                    I build fast, secure{' '}
+                    <span className="bg-gradient-to-r from-holographic-cyan via-sky-300 to-holographic-purple bg-clip-text text-transparent">web products</span>{' '}
+                    end to end.
+                </motion.h1>
 
-                        <div className="w-full h-full rounded-[3.5rem] overflow-hidden border border-white/10 relative group bg-black/40 backdrop-blur-sm">
-                            <img
-                                src={soitaPhoto}
-                                alt="Samuel Soita"
-                                className="w-full h-full object-cover mix-blend-screen opacity-90 group-hover:scale-110 transition-transform duration-[2s] pointer-events-none"
-                            />
+                <motion.p {...rise(0.3)} className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-gray-400">
+                    React and TypeScript interfaces, Node.js APIs and PostgreSQL data models, shipped to production
+                    and used by real teams.
+                </motion.p>
 
-                            {/* Data Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-holographic-dark via-transparent to-transparent opacity-80" />
-                            <div className="absolute top-12 left-12 opacity-20 font-mono text-[10px] space-y-1 hidden md:block select-none pointer-events-none font-black tracking-tighter">
-                                <p className="text-holographic-cyan">ROLE: FULL_STACK_ENGINEER</p>
-                                <p className="text-holographic-purple">STACK: REACT · NODE · TS</p>
-                                <p className="text-white">LEVEL: JUNIOR–MID</p>
-                                <p className="text-holographic-pink">STATUS: OPEN_TO_WORK</p>
-                            </div>
-
-                            {/* Holographic Scanline */}
-                            <div className="absolute inset-0 pointer-events-none opacity-30 shadow-inner bg-[linear-gradient(rgba(0,243,255,0.1)_2px,transparent_2px)] bg-[size:100%_4px] animate-[shimmer_10s_linear_infinite]" />
-                        </div>
-                    </div>
+                <motion.div {...rise(0.38)} className="mt-9 flex flex-wrap items-center gap-3">
+                    <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-holographic-cyan transition-colors">
+                        View my work <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
+                    </a>
+                    <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 font-semibold text-white hover:border-white/40 transition-colors">
+                        <Download size={17} /> Download CV
+                    </a>
                 </motion.div>
+
+                <motion.ul {...rise(0.46)} className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-400">
+                    {currentRoles.map(r => (
+                        <li key={r.org}>
+                            <span className="text-white">{r.role}</span> <span className="text-gray-500">@</span> {r.org}
+                        </li>
+                    ))}
+                    <li className="flex items-center gap-1.5"><MapPin size={14} className="text-gray-500" /> Nairobi · Remote worldwide</li>
+                </motion.ul>
             </div>
-        </section>
-    );
-};
+
+            {/* Photo in an orbit frame that echoes the galaxy rings */}
+            <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="relative mx-auto aspect-square w-[min(78vw,400px)]"
+            >
+                <div className="absolute inset-0 rounded-full border border-holographic-cyan/25 motion-safe:animate-[spin_40s_linear_infinite]">
+                    <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-holographic-cyan shadow-[0_0_16px_4px_rgba(0,243,255,0.6)]" />
+                </div>
+                <div className="absolute inset-[9%] rounded-full border border-dashed border-holographic-purple/30 motion-safe:animate-[spin_28s_linear_infinite_reverse]">
+                    <span className="absolute top-1/2 -right-1 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-holographic-purple shadow-[0_0_14px_4px_rgba(157,0,255,0.6)]" />
+                </div>
+                <div className="absolute inset-[18%] overflow-hidden rounded-full border border-white/15 bg-gradient-to-b from-white/10 to-white/0 shadow-[0_0_80px_-10px_rgba(0,243,255,0.35)]">
+                    <img src={soitaPhoto} alt="Samuel Soita" className="h-full w-full object-cover object-top" />
+                </div>
+                <div className="absolute bottom-[8%] -left-2 sm:-left-6 rounded-2xl border border-white/10 bg-surface/90 px-4 py-3">
+                    <p className="text-[11px] uppercase tracking-wider text-gray-500">Stack</p>
+                    <p className="text-sm font-semibold text-white">React · Node · Postgres</p>
+                </div>
+                <div className="absolute top-[10%] -right-2 sm:-right-4 rounded-2xl border border-white/10 bg-surface/90 px-4 py-3">
+                    <p className="text-[11px] uppercase tracking-wider text-gray-500">Shipping</p>
+                    <p className="text-sm font-semibold text-white">PWAs · APIs · RBAC</p>
+                </div>
+            </motion.div>
+        </div>
+
+        {/* Stack marquee */}
+        <div className="relative mt-16 overflow-hidden border-y border-white/5 bg-black/20 py-4 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+            <div className="marquee flex w-max gap-10 whitespace-nowrap text-sm font-medium text-gray-400">
+                {[...stack, ...stack].map((s, i) => (
+                    <span key={i} className="flex items-center gap-10">
+                        {s}
+                        <span className="h-1 w-1 rounded-full bg-holographic-cyan/50" aria-hidden="true" />
+                    </span>
+                ))}
+            </div>
+        </div>
+
+        <a href="#about" className="mx-auto mt-8 flex flex-col items-center gap-2 text-xs text-gray-500 hover:text-white transition-colors">
+            Scroll
+            <ArrowDown size={16} className="motion-safe:animate-bounce" />
+        </a>
+    </section>
+);
